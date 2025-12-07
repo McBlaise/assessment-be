@@ -43,6 +43,10 @@ By default the API runs on **http://localhost:4000** and requires `Authorization
 - `POST /attempts/:id/answer` **body:** `{ questionId, value }` → upsert answer
 - `POST /attempts/:id/submit` → returns graded result `{ score, details: Array<{questionId, correct, expected?}> }`
 
+**Routes I added**
+- `PATCH /reorder` → bulk update of question positions.
+- `GET /attempts/:id/result` → API to fetch quiz result.
+
 > Auto-grading covers **MCQ** and **short**; **code** prompts are not auto-graded and do not affect `score`.
 
 ### Notes
