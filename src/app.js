@@ -21,6 +21,7 @@ function createApp() {
 				.status(401)
 				.json({ error: "Missing or invalid Authorization header" });
 		}
+		res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
 		const token = auth.slice(prefix.length).trim();
 		if (token === "" || token !== API_TOKEN) {
 			return res.status(401).json({ error: "Invalid token" });
